@@ -90,11 +90,10 @@
   </div>
   <canvas id="canvas"></canvas>
   <div id="message">Press any key to start</div>
-  <div id="photoRow">
-    <label for="photoInput">Choose Your Character Photo</label>
+  <div id="photoRow" style="display:none">
     <input type="file" id="photoInput" accept="image/*">
     <img id="photoPreview" alt="preview">
-    <span id="photoName">No photo — using default Pac-Man</span>
+    <span id="photoName"></span>
   </div>
   <div id="controls">ARROW KEYS or WASD to move</div>
 
@@ -105,6 +104,17 @@ const ctx = canvas.getContext('2d');
 // ─── PLAYER IMAGE ───────────────────────────────────────────────────
 let playerImg = null;
 
+// Auto-load Nat1.jpg from same folder
+const autoImg = new Image();
+autoImg.onload = () => {
+  playerImg = autoImg;
+  document.getElementById('photoPreview').src = autoImg.src;
+  document.getElementById('photoPreview').style.display = 'block';
+  document.getElementById('photoName').textContent = 'Nat1.jpg';
+};
+autoImg.src = 'Nat1.jpg';
+
+// Still allow manual override via file picker
 document.getElementById('photoInput').addEventListener('change', e => {
   const file = e.target.files[0];
   if (!file) return;
@@ -262,7 +272,7 @@ function spawnActors() {
     dx: 0, dy: 0,
     nextDx: -1, nextDy: 0,
     mouth: 0, mouthDir: 1,
-    speed: Math.max(1, Math.round(CELL / 10)),
+    speed: Math.max(1, Math.round(CELL / 18)),
   };
   powerTimer = 0;
   ghosts = [
@@ -280,7 +290,7 @@ function makeCheese(col, row, idx, inHouse) {
     dx: idx % 2 === 0 ? 1 : -1, dy: 0,
     color: CHEESE_COLORS[idx], idx,
     frightened: false,
-    speed: Math.max(1, Math.round(CELL / 13)),
+    speed: Math.max(1, Math.round(CELL / 22)),
     inHouse,
     releaseTimer: inHouse ? idx * 120 : 0,
     scatterTimer: 0, scatter: false,
